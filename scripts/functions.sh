@@ -5,7 +5,7 @@ function sing_file() {
     to_sign="/data/$1"
     openssl dgst -ecdsa-with-SHA1 -sign 01:02 -keyform ENGINE -engine pkcs11 $to_sign > $to_sign.dgst
   else
-    echo "Need to inform the file name"
+    echo "Need to provide the file name"
   fi
 }
 
@@ -48,11 +48,11 @@ function record_certificate() {
       yubico-piv-tool -s 9c -i "$pkcs12_file" -p "$pkcs12_pass" -a import-key -a import-cert -K PKCS12 --key=$admin_key
     else
       echo "Impossible to record certificates, wrong key."
-      echo "Either reset your dongle or inform the correct admin key."
+      echo "Either reset your dongle or provide the correct admin key."
       echo -e "\t yubico-piv-tool -s 9c -i $pkcs12_file -p $pkcs12_pass -a import-key -a import-cert -K PKCS12 --key={admin key}"
     fi
   else
-    echo "You need to have a pfx file on the /certs dir and inform the password."
+    echo "You need to have a pfx file on the /certs dir and provide the password."
   fi
 }
 
@@ -70,10 +70,10 @@ function generate_key() {
   if [ -n "$pin" ] && [ -n "$admin_key" ]; then
     echo "Generating key and CSR, wait..."
     yubico-piv-tool -s $choosen_slot -a generate --key=$admin_key | tee /data/public_key.pem
-    yubico-piv-tool -s $choosen_slot -S $certificate_subject -P $pin -a verify -a request -i /data/public_key.pem | tee /data/signin_request.pem
-    echo "Files saved: /data/public_key.pem /data/signin_request.pem"
+    yubico-piv-tool -s $choosen_slot -S $certificate_subject -P $pin -a verify -a request -i /data/public_key.pem | tee /data/signing_request.pem
+    echo "Files saved: /data/public_key.pem /data/signing_request.pem"
   else
-    echo "Need to inform a PIN and key or reset your device!"
+    echo "Need to provide a PIN and key or reset your device!"
   fi
 }
 
@@ -89,6 +89,6 @@ function import_certificate() {
 
     yubico-piv-tool -s $choosen_slot -a import-certificate $input_param --key=$admin_key
   else
-    echo "Need to inform the slot and the admin key"
+    echo "Need to provide the slot and the admin key"
   fi
 }

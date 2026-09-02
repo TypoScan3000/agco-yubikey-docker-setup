@@ -7,11 +7,11 @@ print_help() {
   echo -e "\thelp\t\t\t\tprint this message"
   echo -e "\treset\t\t\t\treset the driver to factory standards"
   echo -e "\tstatus\t\t\t\tshow the dongle status"
-  echo -e "\tsign {file}\t\t\tsing in a file using file digest (SHA) plus private key"
+  echo -e "\tsign {file}\t\t\tsign a file using file digest (SHA) plus private key"
   echo -e "\tverify {file}\t\t\tverify if the signature matches with the file"
   echo -e "\tpkcs12 {password} [key]\t\tupload a PKCS12 certificate to device, if a key is informed it will be used to setup the device, if none it will generate new keys to the device"
   echo -e "\tgenerate {slot} {subject} [pin] [key]\tgenerate a RSA2048 private key and the certificate request on the given slot to the given subject"
-  echo -e "\tupload {slot} {key} [filename]\tsave the certificate on the given slot, if no filename is informed it can be pasted on stdin"
+  echo -e "\tupload {slot} {key} [filename]\tsave the certificate on the given slot, if no filename is specified it can be pasted on stdin"
   echo -e "\t[command]\t\t\texecutes the [command] on the container"
 }
 
